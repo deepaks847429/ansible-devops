@@ -1,0 +1,9 @@
+- name: Configure Web Servers
+  hosts: webservers
+  roles:
+    - web
+
+- name: Configure Database Servers
+  hosts: dbservers
+  roles:
+    - db

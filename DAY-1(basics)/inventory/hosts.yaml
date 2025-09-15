@@ -1,0 +1,22 @@
+all:
+  vars:
+    ansible_python_interpreter: /usr/bin/python3
+    ntp_server: time.nist.gov
+  children:
+    webservers:
+      hosts:
+        web1.example.com:
+          ansible_user: ubuntu
+          http_port: 8080
+        web2.example.com:
+          ansible_user: ubuntu
+          http_port: 80
+    dbservers:
+      hosts:
+        db1.example.com:
+          ansible_user: ubuntu
+          db_port: 3306
+
+# all:vars → Variables for all hosts.
+
+# Group-specific variables can be overridden in group_vars/webservers.yaml.

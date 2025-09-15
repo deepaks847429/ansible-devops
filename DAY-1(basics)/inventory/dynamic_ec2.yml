@@ -1,0 +1,24 @@
+plugin: aws_ec2
+regions:
+  - us-east-1
+filters:
+  instance-state-name: running
+keyed_groups:
+  - key: tags.Role
+    prefix: role_
+hostnames:
+  - tag:Name
+
+
+# Pulls all running EC2 instances.
+
+# Groups them by the tag Role.
+
+# Uses Name tag as hostname.
+
+# Works with boto3 and AWS credentials.
+
+
+# -> ansible-inventory -i inventory/dynamic_ec2.yml --list
+# -> ansible-inventory -i inventory/dynamic_ec2.yml --graph 
+#command.
